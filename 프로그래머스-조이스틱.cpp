@@ -17,8 +17,7 @@ void dfs(int sel,string target, string make,int count)
         ans = std::min(ans,count);
         return;
     }
-
-    int preCount = count;
+    std::cout<<make<<"\n";
     if(make[sel] != name[sel])
         {
             int distance = abs(make[sel] - target[sel]);
@@ -32,15 +31,15 @@ void dfs(int sel,string target, string make,int count)
             make[sel] = target[sel];
     }
     dfs(sel+1,target,make,count+1);
-    dfs(sel-1,target,make,preCount+1);
+    dfs(sel-1,target,make,count+1);
 }
 
 int main() {
-    
+     std::cout<<"start";
     string start = "";
     
     for(int i = 0; i < name.size(); i++)start+='A';
-    
+    std::cout<<"start";
     dfs(0,name,start,0);
     
     
