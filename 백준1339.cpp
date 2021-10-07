@@ -4,6 +4,7 @@
 #include<algorithm>
 #include<string>
 
+//시간초과 남
 int N;
 int visited[10];
 std::string arr[11];
