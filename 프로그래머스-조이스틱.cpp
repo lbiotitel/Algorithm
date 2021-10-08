@@ -30,8 +30,9 @@ void dfs(int sel,string target, string make,int count)
             }
             make[sel] = target[sel];
     }
-    dfs(sel+1,target,make,count+1);
-    dfs(sel-1,target,make,count+1);
+    
+
+    
 }
 
 int main() {

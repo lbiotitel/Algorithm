@@ -1,168 +1,167 @@
-//#include<iostream>
-//
-//
-//int N;
-//int map[21][21];
-//int index = 0;
-//
-//struct Node {
-//	int score;
-//	int y;
-//	int x;
-//	bool collsion = false;
-//};
-//
-//Node arr[400];
-//
-//void move(int dir)
-//{
-//	bool move = false;
-//	switch (dir)
-//	{
-//		//위쪽
-//	case 0:
-//		
-//		while (true)
-//		{
-//			for (int y = 0; y < N - 1; y++)
-//			{
-//				move = false;
-//				for (int x = 0; x < N; x++)
-//				{
-//					if (map[y][x] != 0 && map[y][x] == map[y + 1][x])
-//					{
-//						move = true;
-//						map[y][x] += map[y+1][x];
-//						map[y + 1][x] = 0;
-//					}
-//					else
-//					{
-//						if (map[y][x] == 0 && map[y+1][x] != 0)
-//						{
-//							move = true;
-//							map[y][x] = map[y + 1][x];
-//							map[y + 1][x] = 0;
-//						}
-//					} 
-//				}
-//			}
-//			if (move == false)break;
-//		}
-//		break;
-//	case 1://오른쪽
-//		while (true)
-//		{
-//			move = false;
-//			for (int y = N - 1; y > 0; y--)
-//			{
-//				for (int x = 0; x < N; x++)
-//				{
-//					if (map[x][y] != 0 && map[x][y] == map[x][y - 1])
-//					{
-//						move = true;
-//						map[x][y] += map[x][y - 1];
-//						map[x][y - 1] = 0;
-//					}
-//					else
-//					{
-//						if (map[x][y] == 0 && map[x][y - 1] != 0)
-//						{
-//							move = true;
-//							map[x][y] = map[x][y - 1];
-//							map[x][y - 1] = 0;
-//						}
-//					}
-//				}
-//
-//			}
-//			if (move == false)break;
-//		}
-//		break;
-//	case 2://왼쪽
-//		
-//		
-//		break;
-//	case 3://아래쪽
-//		while (true)
-//		{
-//			move = false;
-//			bool sum = false;
-//			for (int y = N - 1 ; y > 0; y--)
-//			{	
-//				sum = false;
-//				for (int x = 0; x < N; x++)
-//				{
-//					if (map[y][x] != 0 && map[y][x] == map[y - 1][x] && sum == false)
-//					{
-//						sum = true;
-//						move = true;
-//						map[y][x] += map[y - 1][x];
-//						map[y - 1][x] = 0;
-//					}
-//					else
-//					{
-//						if (map[y][x] == 0 && map[y - 1][x] != 0)
-//						{
-//							move = true;
-//							map[y][x] = map[y - 1][x];
-//							map[y - 1][x] = 0;
-//						}
-//					}
-//				}
-//			}
-//			if (move == false)break;
-//		}
-//		break;
-//	}
-//}
-//
-//void rec(int depth)
-//{
-//	if (depth == 5)
-//	{
-//
-//	}
-//
-//
-//}
-//
-//int main()
-//{
-//	std::ios::sync_with_stdio(0);
-//	std::cin.tie(nullptr);
-//
-//	std::cin >> N;
-//
-//	
-//	for (int i = 0; i < N; i++)
-//	{
-//		for (int j = 0; j < N; j++)
-//		{
-//			std::cin >> map[i][j];
-//			if (map[i][j] != 0)
-//			{
-//				Node node;
-//				node.y = i;
-//				node.x = j;
-//				node.score = map[i][j];
-//				arr[index++] = node;
-//			}
-//		}
-//	}
-//
-//	//rec(0);
-//
-//	//move(1);
-//	move(0);
-//	//move(3);
-//
-//	for (int y = 0; y < N; y++)
-//	{
-//		for (int x = 0; x < N; x++)
-//		{
-//			std::cout << map[y][x] << " ";
-//		}
-//		std::cout << "\n";
-//	}
-//
-//}
+#include<iostream>
+#include<algorithm>
+
+
+int N;
+int map[21][21];
+int ans = 0;
+void move(int);
+
+//회전
+void rotate(int count)
+{
+    for (int rot = 0; rot < count; rot++)
+    {
+        int tmp[21][21];
+
+        for (int i = 0; i < N; i++)
+        {
+            for (int j = 0; j < N; j++)
+            {
+                tmp[j][N-i-1] = map[i][j];
+            }
+        }
+
+
+        for (int i = 0; i < N; i++)
+        {
+            for (int j = 0; j < N; j++)
+            {
+                map[i][j] = tmp[i][j];
+            }
+        }
+    }
+}
+
+
+void moveAndSumU()
+{
+    int newMap[21][21] = {0,};
+
+    for (int i = 0; i < N; i++)
+    {
+        int nextIdx = 0; int cur = -1;
+        for (int j = 0; j < N; j++)
+        {
+            if (map[j][i] == 0)
+            {
+                continue;
+            }
+
+            if(map[j][i] == cur)
+            {
+                newMap[nextIdx - 1][i] = map[j][i] * 2;
+                cur = -1;
+            }
+            else
+            {
+                newMap[nextIdx++][i] = map[j][i];
+                cur = map[j][i];
+            }
+        }
+    }
+    
+
+    for (int i = 0; i < N; i++)
+    {
+        for (int j = 0; j < N; j++)
+        {
+            map[i][j] = newMap[i][j];
+        }
+    }
+}
+
+
+//이전 배열 상태를 백업
+void backUp(int arr[21][21], int arr2[21][21])
+{
+
+    for (int i = 0; i < N; i++)
+    {
+        for (int j = 0; j < N; j++)
+        {
+            arr[i][j] = arr2[i][j];
+        }
+    }
+}
+
+void solve(int sel)
+{
+    if (sel == 5)
+    {
+        //최대수가 몇인지 체크
+        int find = 0;
+        for (int i = 0; i < N; i++)
+        {
+            for (int j = 0; j < N; j++)
+            {
+                find = std::max(find, map[i][j]);
+            }
+        }
+
+        ans = std::max(find, ans);
+        return;
+    }
+
+    //이전의 맵의 상태를 백업
+    int back[21][21];
+    backUp(back, map);
+    for (int i = 0; i < 4; i++)
+    {
+        move(i);
+        solve(sel + 1);
+        //원래 맵상태로 돌리기
+        backUp(map, back);
+    }
+}
+
+
+void move(int dir)
+{
+    //상
+    if (dir == 0)
+    {
+        moveAndSumU();
+    }
+    else if (dir == 1)
+    {
+        //우
+        rotate(1);
+        moveAndSumU();
+    }
+    else if (dir == 2)
+    {
+        //하
+        rotate(2);
+        moveAndSumU();
+       
+    }
+    else if (dir == 3)
+    {
+        //좌
+        rotate(3);
+        moveAndSumU();
+        
+    }
+}
+
+int main()
+{
+    std::ios::sync_with_stdio(0);
+    std::cin.tie(nullptr);
+
+    std::cin >> N;
+
+    for (int i = 0; i < N; i++)
+    {
+        for (int j = 0; j < N; j++)
+        {
+            std::cin >> map[i][j];
+        }
+    }
+
+    solve(0);
+
+
+    std::cout << ans;
+}
