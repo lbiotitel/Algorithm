@@ -56,6 +56,7 @@ int main()
         {
             stack.push({'(',i});
         }
+        //닫는 괄호일때 열었을 때의 위치와 현재 닫는 위치를 pos 에 저장
         if(input[i] == ')')
         {
             if(stack.top().first == '(')

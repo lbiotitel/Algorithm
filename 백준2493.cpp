@@ -39,8 +39,8 @@ int main()
         if(arr[i] >= stack.top().first)
         {   
 
-            //현재원소가 top보다 크면 계속 pop (현재원소가 top보다 크다는 뜻은 스택에있는 원소 중 현재원소보다 작으면
-            //스택에 있는 값들이 쏜 레이저가 현재원소에 충돌했다는 뜻이다.)
+            //현재원소가 top보다 크면 계속 pop (현재원소가 top보다 크다는 뜻은 스택에있는 원소 중 현재원소보다 작은게 있다면
+            //그 원소들이 쏜 레이저가 현재원소에 충돌했다는 뜻이다.)
             while(!stack.empty() && arr[i] >= stack.top().first){
                 int tmp = stack.top().second;
                 //충돌한 위치를 답에 저장
