@@ -3,7 +3,6 @@
 
 int N;
 long dist[100001];
-long oil[100001];
 long min = 99999999999;
 
 int main()
@@ -15,10 +14,11 @@ int main()
 
     for(int i = 0; i < N - 1; i++)std::cin>>dist[i];
     long cost = 0;
+    long input;
     for(int i = 0; i < N; i++){
-        std::cin >> oil[i];
+        std::cin >> input;
         //현재까지 주유소 리터당 가격이 제일 작을 것을 계속 선택
-        min = std::min(min,oil[i]);
+        min = std::min(min,input);
         //제일작은 가격을 가진 주유소에서 기름을 넣고 가는 것이 최적
         cost += dist[i] * min;
     }
