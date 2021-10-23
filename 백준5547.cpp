@@ -1,90 +1,54 @@
+
 #include<iostream>
+#include<queue>
 
-int W,H;
-int arr[101][101];
-int visited[101][101];
-int ans = 0;
-int dy[] = {-1,-1,0,0,1,1};
-int dx[] = {-1,0,1,-1,0,1};
-int dy2[] = {-1,-1,0,0,1,1};
-int dx2[] = {0,1,-1,1,0,1};
+int W, H;
+int a[105][105];
+bool vis[105][105];
+int dy[2][6] = {
+    {-1, 0, 1, 1, 0, -1},
+    {-1, 0, 1, 1, 0, -1}
+};  // 세로
+int dx[2][6] = {
+    {0, 1, 0, -1, -1, -1},
+    {1, 1, 1, 0, -1, 0}
+};  // 가로
 
 
-void dfs(int y,int x)
-{
-    visited[y][x] = 1;
-
-    for(int i = 0; i < 6; i++)
-    {
-        int ny;
-        int nx;
-        if((y + 1) % 2 == 0)
-        {
-            ny = y + dy[i];
-            nx = x + dx[i];
-        }else
-        {
-            ny = y + dy2[i];
-            nx = x + dx2[i];
-        }
-        if(arr[ny][nx] == 0)ans++;
-        if(ny < 0 || ny >= H || nx < 0 || nx >= W)continue;
-        if(visited[ny][nx] == 0 && arr[ny][nx] == 1)
-        {
-            dfs(ny,nx);
-        }
-    }
-}
-
-bool check(int y, int x)
-{
-    for(int i = 0; i < 6; i++)
-    {
-        int ny;
-        int nx;
-        if((y + 1) % 2 == 0)
-        {
-            ny = y + dy[i];
-            nx = x + dx[i];
-        }else
-        {
-            ny = y + dy2[i];
-            nx = x + dx2[i];
-        }
-        if(arr[ny][nx] == 0)return false;
-    }
-
-    return true;
-}
-
-int main()
-{
-    std::ios::sync_with_stdio(0);
-    std::cin.tie(nullptr);
-
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr); 
     std::cin >> W >> H;
+    for(int i=1;i<=H;++i) for(int j=1;j<=W;++j) std::cin >> a[i][j];
 
-    int sum = 0;
-
-    for(int i = 0; i < H; i++)
-    {
-        for(int j = 0; j < W; j++)
-        {
-            std::cin >> arr[i][j];
-            if(check(i,j))ans-=6;
+    std::queue<std::pair<int,int>> q;
+    vis[0][0] = true;
+    q.push({0, 0});
+    while(!q.empty()) {
+        int y = q.front().first;
+        int x = q.front().second;
+        q.pop();
+        for(int i=0;i<6;++i) {
+            int ny = y + dy[y%2][i];
+            int nx = x + dx[y%2][i];
+            if(0>y || y>H+1 || 0>x || x>W+1) continue;
+            if(vis[ny][nx] == 1 || a[ny][nx] == 1) continue;
+            vis[ny][nx] = true;
+            q.push({ny, nx});
         }
     }
 
-    for(int i = 0; i < H; i++)
-    {
-        for(int j = 0; j < W; j++)
-        {
-            if(visited[i][j] == 0 && arr[i][j] == 1)
-            {
-                dfs(i,j);
+    int ans = 0;
+    for(int y=1;y<=H;++y) {
+        for(int x=1;x<=W;++x) {
+            if(a[y][x] == 0) continue;
+            for(int i=0;i<6;++i) {
+                int ny = y + dy[y%2][i];
+                int nx = x + dx[y%2][i];
+                if(vis[ny][nx]) ans++;
             }
         }
     }
-
     std::cout << ans;
+
 }
