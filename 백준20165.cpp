@@ -6,7 +6,7 @@ int map[150][150];
 int flag[150][150];
 int back[150][150];
 
-
+//각 명령에 따라 도미노를 넘어뜨린다.
 void excuteCommand(int y,int x,char command)
 {
     if(flag[y][x] == 1)return;
@@ -57,7 +57,7 @@ void excuteCommand(int y,int x,char command)
     }
 }
 
-
+//이전에 백업해둔 back 과 flag 배열을 비교해서 달리진 부분을 점수체크
 int checkPoint()
 {
     int count = 0;
@@ -72,7 +72,7 @@ int checkPoint()
     return count;
 }
 
-
+//배열의 데이터를 백업
 void backUp()
 {
     for(int i = 0; i < N; i++)
@@ -84,6 +84,7 @@ void backUp()
     }
 }
 
+//출력
 void print()
 {
     for(int i = 0; i < N; i++)
@@ -109,6 +110,7 @@ int main()
     int ans = 0;
     for(int i = 1; i <= R*2; i++)
     {
+        //각 라운드 실행
         if(i % 2 != 0)
         {
             int r,c;

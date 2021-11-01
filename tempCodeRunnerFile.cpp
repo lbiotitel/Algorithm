@@ -1,55 +1,32 @@
 #include<iostream>
-#include<string>
 #include<algorithm>
 
-std::string input;
+int N,M,K;
+int map[101][101];
+int visited[101][101];
+int dy[] = {-1,0,1,0};
+int dx[] = {0,1,0,-1};
 int ans = 0;
-int max = 0;
-int min = 999999999;
+int count = 0;
 
-int checkOdd(std::string str)
+int dfs(int y,int x)
 {
-    int count = 0;
-    for(int i = 0; i < str.size(); i++)
+    visited[y][x] = 1;
+    count++;
+
+    for(int i = 0; i < 4; i++)
     {
-        if((str[i] - '0') % 2 != 0)
+        int ny = y + dy[i];
+        int nx = x + dx[i];
+
+        if(nx < 0 || nx >= M || ny < 0 || ny >= N)continue;
+        if(visited[ny][nx] == 0 && map[ny][nx] == 1)
         {
-            count++;
+            dfs(ny,nx);
         }
     }
 
     return count;
-}
-
-void solve(std::string str,int count)
-{
-    if(str.size() == 1)
-    {
-        max = std::max(count,max);
-        min = std::min(count,min);
-        return;
-    }else if(str.size() == 2){
-        int tmp1 = str[0] - '0';
-        int tmp2 = str[1] - '0'; 
-        int sum = tmp1 + tmp2;
-        std::string change = std::to_string(sum);
-        solve(change,count + checkOdd(change));
-        return;
-    }   
-
-    for(int i = 0; i <= str.size()-3; i++)
-    {
-        for(int j = i+1; j <= str.size()-2; j++)
-        {
-            std::string x1 = str.substr(0,i+1);
-            std::string x2 = str.substr(i+1,j-i);
-            std::string x3 = str.substr(j+1,str.size()-1-j);
-
-            int sum = std::atoi(x1.c_str()) + std::atoi(x2.c_str()) + std::atoi(x3.c_str());
-            std::string convert = std::to_string(sum);
-            solve(convert,count + checkOdd(convert));
-        }
-    }
 }
 
 int main()
@@ -57,10 +34,28 @@ int main()
     std::ios::sync_with_stdio(0);
     std::cin.tie(nullptr);
 
-    std::cin >> input;
+    std::cin >> N >> M >> K;
 
-    int count = checkOdd(input);
-    solve(input,count);
 
-    std::cout << max << " " << min;
+    for(int i = 0; i < K; i++)
+    {
+        int y,x;
+        std::cin >> y >> x;
+        map[y-1][x-1] = 1;
+    }
+
+    for(int i = 0; i < N; i++)
+    {
+        for(int j = 0; j < M; j++)
+        {
+            if(map[i][j] == 1 && visited[i][j] == 0)
+            {
+                dfs(i,j);
+                ans = std::max(count,ans);
+                count = 0;
+            }
+        }
+    }
+
+    std::cout << ans;
 }

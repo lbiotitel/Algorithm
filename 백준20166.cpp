@@ -9,15 +9,17 @@ std::string like[1001];
 std::map<std::string,int> likeCount;
 int dy[] = {-1,-1,0,1,1,1,0,-1};
 int dx[] = {0,1,1,1,0,-1,-1,-1};
-int visited[11][11];
 
 
+//탐색 시작
 void find(int y, int x,const std::string &make)
 {
-    
+    //신이 좋아하는 문자열은 5를 넘을 수 없기 때문에 return
     if(make.size() > 5)return;
+    //현재까지 만들어진 문자열이 신이 좋아하는 문자열이면 그 키값의 값을 + 1
     if(likeCount.find(make)!=likeCount.end())likeCount[make]++;
 
+    //8방향 탐색
     for(int i = 0; i < 8; i++)
     {
         int ny = y + dy[i];
@@ -45,17 +47,21 @@ int main()
         likeCount[like[i]] = 0;
     }
 
+
+    //모든 행과 열에 한번씩 탐색
     for(int i = 0; i < N; i++)
     {
         for(int j = 0; j < M; j++)
         {
             std::string tmp;
             tmp += map[i][j];
-            visited[i][j] = 1;
             find(i,j,tmp);
         }
     }
 
+
+
+    //출력
     for(int i = 0; i < K; i++)
     {
         std::cout << likeCount[like[i]] << "\n";
