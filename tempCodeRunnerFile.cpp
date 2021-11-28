@@ -1,2 +1,11 @@
+for(int i = 0; i < N; i++)
+    {
+        std::cout << ans[i] << " ";
+    }
 
-            solve(depth + 1, count + 1);
+    std::cout << "\n";
+
+    for(int i = 0; i < N; i++)
+    {
+        std::cout << dp[i] << " ";
+    }

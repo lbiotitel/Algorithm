@@ -7,7 +7,9 @@ int visited[11][11];
 int ans = 1000000;
 int end = 0;
 std::vector<std::pair<int, int>> pos;
+//종이 개수
 int paperRemain[5] = { 5,5,5,5,5 };
+//종이크기
 std::vector<std::vector<std::vector<int>>> paper =
 {
     {
@@ -58,6 +60,7 @@ bool check(int y, int x, int type)
     return true;
 }
 
+//종이 붙이기
 int paste(int y, int x, int type)
 {
     int skip = 0;
@@ -76,9 +79,9 @@ int paste(int y, int x, int type)
     return skip;
 }
 
+//원래 상태로 되돌린다.
 void clean(int y, int x, int type)
 {
-    int skip = 0;
     int row = paper[type].size();
     int col = paper[type].size();
 
@@ -91,18 +94,16 @@ void clean(int y, int x, int type)
     }
 }
 
-
+//dfs 로 모든 색종이를 붙이는 경우의 수 체크
 void solve(int count,int sy,int sx)
 {
     if(count >= ans)return;
+    //모든 종이를 다 붙였을 땨
     if(end == 0)
     {
         ans = std::min(ans, count);
         return;
     }
-
-
-    int back[11][11];
 
     for(int i = sy; i < 10; i++)
     {
@@ -144,6 +145,7 @@ int main()
     solve(0,0,0);
 
 
+    //색종이를 붙이지 못하면 -1 출력 후 종료
     if (ans == 1000000)
     {
         std::cout << "-1";

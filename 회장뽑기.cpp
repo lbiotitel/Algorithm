@@ -64,7 +64,7 @@ int main()
 
     std::cout << min << " " << rans.size() << "\n";
 
-    for(int i = 0; i < rans.size(); i++)
+    for(int i = 0; i < rans.size(); i++) 
     {
         std::cout << rans[i] << " ";
     }
