@@ -4,43 +4,40 @@
 #include<algorithm>
 #include<string>
 
-//시간초과 남
 int N;
-int visited[10];
-std::string arr[11];
 int mapping[26];
-std::vector<char> vec;
-int ans = -1;
+std::vector<std::string> vec;
 
-void rec(int sel,int sx)
+void solve()
 {
-    if(sel == vec.size())
+    //각각의 문자에 대한 가중치 구하기
+    for(int i = 0; i < vec.size(); i++)
     {
-        int sum = 0;
-        for(int i = 0; i < N; i++)
+        int pow = 1;
+        for(int j = vec[i].size()-1; j >= 0; j--)
         {
-            std::string tmp = "";
-            for(int j = 0; j < arr[i].size(); j++)
-            {
-                tmp += std::to_string(mapping[arr[i][j]-'A']);
-            }
-            sum += atoi(tmp.c_str());
+            int val = vec[i][j] - 'A';
+            mapping[val] += pow;
+            pow *= 10;
         }
-        ans = std::max(sum,ans);
-        return;
     }
 
-    for(int i = 0; i <= 9; i++)
+    //가중치가 높은 순서대로 내림차순
+    std::sort(mapping,mapping+26,std::greater<int>());
+
+    int num = 9;
+    int res = 0;
+    //가중치가 높은 곳에 가장 큰수 부터 곱해줌
+    for(int i = 0; i < 26; i++)
     {
-        if(visited[i] == 0)
-        {
-            visited[i] = 1;
-            mapping[vec[sel]-'A'] = i;
-            rec(sel+1,i+1);
-            visited[i] = 0;
-        }
+        if(mapping[i] == 0)break;
+        res += (mapping[i] * num);
+        num--;
     }
+
+    std::cout << res;
 }
+
 
 int main()
 {
@@ -53,24 +50,10 @@ int main()
     {
         std::string input;
         std::cin>>input;
-        arr[i] = input;
-        for(int j = 0; j < input.size(); j++)
-        {
-            char tmp = input[j];
-            bool find = false;
-            for(int k = 0; k < vec.size(); k++)
-            {
-                if(vec[k] == tmp){
-                    find = true;
-                    break;
-                }
-            }
-            if(!find)vec.push_back(tmp);
-        }
+        vec.push_back(input);
     }
 
  
-    rec(0,0);
+    solve();
 
-    std::cout << ans;
 }
